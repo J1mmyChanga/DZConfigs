@@ -1,0 +1,35 @@
+
+## Makefile (опционально):
+
+```makefile
+.PHONY: test run clean examples
+
+# Тестирование
+test:
+	python -m unittest test_parser.py -v
+
+# Запуск примера
+run:
+	python config_parser.py -o output.json < example.config
+
+# Примеры
+examples:
+	python config_parser.py -o web.json < example1.webconfig
+	python config_parser.py -o db.json < example2.dbconfig
+	python config_parser.py -o app.json < example3.appconfig
+
+# Очистка
+clean:
+	rm -f *.json
+	rm -rf __pycache__
+	rm -f *.pyc
+
+# Проверка стиля кода
+lint:
+	pylint config_parser.py test_parser.py
+
+# Покрытие тестами
+coverage:
+	coverage run -m unittest test_parser.py
+	coverage report -m
+	coverage html

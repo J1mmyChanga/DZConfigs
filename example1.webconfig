@@ -1,0 +1,41 @@
+/#
+Конфигурация веб-сервера Nginx-like
+#/
+
+server_name = @"МойВебСервер"
+default_port = 0x50  # 80 в десятичной
+
+server = $[
+    name: .{server_name}.,
+    listen: .{default_port}.,
+    ssl: $[
+        enabled: false,
+        certificate: @"",
+        key: @""
+    ],
+    locations: list(
+        $[
+            path: @"/",
+            root: @"/var/www/html",
+            index: list(@"index.html", @"index.htm")
+        ],
+        $[
+            path: @"/api",
+            proxy: @"http://localhost:3000",
+            timeout: 30
+        ]
+    ),
+    logging: $[
+        access_log: @"/var/log/access.log",
+        error_log: @"/var/log/error.log",
+        level: @"warn"
+    ]
+]
+
+upstreams = $[
+    backend: list(
+        $[server: @"backend1:8080", weight: 3],
+        $[server: @"backend2:8080", weight: 2],
+        $[server: @"backend3:8080", weight: 1]
+    )
+]

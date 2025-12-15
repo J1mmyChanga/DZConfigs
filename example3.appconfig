@@ -1,0 +1,51 @@
+/#
+Конфигурация мобильного приложения
+#/
+
+app_info = $[
+    name: @"Мобильный Банк",
+    version: @"2.5.1",
+    build: 0x2A5,  # 677 в десятичной
+    package: @"com.mybank.mobile"
+]
+
+features = $[
+    biometric_auth: true,
+    push_notifications: true,
+    offline_mode: false,
+    dark_theme: true
+]
+
+api = $[
+    base_url: @"https://api.mybank.com",
+    endpoints: $[
+        auth: @"v1/auth",
+        accounts: @"v1/accounts",
+        transfers: @"v1/transfers",
+        cards: @"v1/cards"
+    ],
+    timeout: 30,
+    retries: 3
+]
+
+ui = $[
+    default_language: @"ru",
+    supported_languages: list(@"ru", @"en", @"kz"),
+    currencies: list(@"RUB", @"USD", @"EUR", @"KZT"),
+    limits: $[
+        max_transfer_amount: 1000000,
+        daily_limit: 5000000,
+        pin_attempts: 3
+    ]
+]
+
+security = $[
+    encryption: $[
+        algorithm: @"AES-256-GCM",
+    key_rotation_days: 90
+    ],
+    session: $[
+        timeout_minutes: 15,
+        refresh_token_ttl: 0x5A0  # 1440 минут = 24 часа
+    ]
+]
